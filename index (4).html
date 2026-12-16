@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التوأمان | عالم المحمول والصيانة والخدمات المتكاملة</title>
+  <style>
+    :root {
+      --bg: #070d19;
+      --panel: #0f172a;
+      --card: #162033;
+      --card-2: #1e2d47;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --purple: #a855f7;
+      --border: #2c3e58;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 35;
+      background: rgba(7, 13, 25, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .top-bar {
+      max-width: 1320px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #0284c7, #22c55e);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: #03131d;
+      font-size: 1.15rem;
+    }
+    .brand h1 { margin: 0; font-size: 1.2rem; color: var(--accent); }
+    .brand small { color: var(--muted); font-size: 0.8rem; display: block; }
+
+    .nav-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      color: var(--text);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+      transition: 0.15s ease;
+    }
+    .btn:hover { filter: brightness(1.08); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #052233; }
+    .btn-success { background: var(--accent-2); color: #04250f; }
+    .btn-warn { background: var(--warn); color: #1f1503; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); }
+
+    .container { max-width: 1320px; margin: 18px auto; padding: 0 16px 100px; }
+
+    .tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+      background: var(--panel);
+      padding: 8px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.88rem;
+    }
+    .tab-btn.active { background: var(--card); color: var(--accent); border-color: var(--border); }
+
+    .promo-banner {
+      background: linear-gradient(135deg, #0369a1, #0f766e);
+      border-radius: 14px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .stat-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .stat-card small { color: var(--muted); font-size: 0.8rem; }
+    .stat-card strong { display: block; font-size: 1.3rem; margin-top: 4px; color: var(--accent); }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    label { display: block; font-size: 0.84rem; color: var(--muted); margin-bottom: 4px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; align-items: center; }
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+    .chip.active { background: var(--accent); color: #052233; border-color: var(--accent); font-weight: 700; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-thumb {
+      width: 100%;
+      height: 160px;
+      background: var(--panel);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      border-bottom: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .product-body { padding: 14px; flex: 1; }
+    .product-title { margin: 4px 0 6px; font-size: 1.04rem; }
+    .muted { color: var(--muted); font-size: 0.83rem; }
+    .price { font-size: 1.12rem; font-weight: 700; color: var(--accent-2); margin-top: 8px; }
+    .stock-low { color: var(--warn); font-size: 0.84rem; font-weight: 600; }
+    .stock-out { color: var(--danger); font-size: 0.84rem; font-weight: 700; }
+
+    .product-foot {
+      padding: 0 14px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .part-pill {
+      display: inline-block;
+      font-size: 0.75rem;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      margin-left: 4px;
+      margin-top: 4px;
+    }
+
+    .msg-box {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      font-size: 0.86rem;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      display: none;
+      justify-content: flex-end;
+      z-index: 60;
+    }
+    .drawer.open { display: flex; }
+    .drawer-panel {
+      width: min(470px, 100%);
+      background: var(--panel);
+      height: 100%;
+      padding: 18px;
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+    }
+
+    .cart-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .tabs-mini { display: flex; gap: 6px; margin-bottom: 14px; }
+    .tab-mini {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .tab-mini.active { background: var(--accent); color: #052233; font-weight: 700; }
+
+    .fab-group {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 45;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-logo">TW</div>
+        <div>
+          <h1>التوأمان | عالم المحمول والصيانة والخدمات</h1>
+          <small>قطاعي • جملة • شركاء 10% • تسويق بالعمولة 10% • شحن وصيانة • شحن رصيد وفواتير</small>
+        </div>
+      </div>
+
+      <div class="nav-actions">
+        <span class="badge" id="syncBadge">الربط: Google Sheets</span>
+        <span class="badge hidden" id="pointsBadge">نقاطي: 0</span>
+        <span class="badge hidden" id="userBadge"></span>
+        <button class="btn btn-outline" id="authBtn" onclick="openDrawer('authDrawer')">دخول / حساب جديد</button>
+        <button class="btn btn-warn hidden" id="myOrdersBtn" onclick="openMyOrders()">طلباتي</button>
+        <button class="btn btn-danger hidden" id="logoutBtn" onclick="doLogout()">خروج</button>
+        <button class="btn btn-primary" onclick="openDrawer('cartDrawer')">
+          السلة (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="tabs-bar">
+      <button class="tab-btn active" id="tab-store" onclick="switchTab('store', this)">المتجر والقطع</button>
+      <button class="tab-btn" id="tab-services" onclick="switchTab('services', this)">الخدمات وشحن الرصيد والفواتير</button>
+      <button class="tab-btn" id="tab-marketers" onclick="switchTab('marketers', this)">التسويق بالعمولة والهدايا والعربون</button>
+      <button class="tab-btn" id="tab-partners" onclick="switchTab('partners', this)">البائعون والمصانع والمزارع</button>
+      <button class="tab-btn" id="tab-admin" onclick="switchTab('admin', this)">إدارة النظام والشحن والنسخ</button>
+      <button class="tab-btn" id="tab-policies" onclick="switchTab('policies', this)">المدونة والسياسات</button>
+    </div>
+
+    <div class="promo-banner">
+      <div>
+        <div id="promoText">
+          <strong>عروض التوأمان:</strong> كل 100 نقطة = 50 جنيه خصم • عمولة مسوق 10% عبر رابط الإحالة • عمولة المنصة 10% • نسخ احتياطي يومي لـ moamenaltwam@gmail.com.
+        </div>
+      </div>
+      <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+        <span class="badge" id="roleBadge">غير مسجل</span>
+        <button class="btn btn-outline" onclick="loadCatalog(true)">تحديث الشيت</button>
+      </div>
+    </div>
+
+    <!-- 1. المتجر والقطع -->
+    <section id="section-store">
+      <div class="stats-grid">
+        <div class="stat-card"><small>المنتجات المعروضة</small><strong id="statProductsCount">0</strong></div>
+        <div class="stat-card"><small>قاعدة استبدال النقاط</small><strong id="statRule">100 نقطة = 50 ج</strong></div>
+        <div class="stat-card"><small>عناصر السلة</small><strong id="statCartCount">0</strong></div>
+        <div class="stat-card"><small>نقاطي الحالية</small><strong id="statPoints">0</strong></div>
+      </div>
+
+      <div class="panel">
+        <div class="filters-grid">
+          <div>
+            <label for="searchInput">بحث باسم المنتج أو الموديل أو القطعة</label>
+            <input type="search" id="searchInput" placeholder="مثال: iPhone 13، A54، شاشة، اسكرينة، جراب..." oninput="renderProducts()" />
+          </div>
+
+          <div>
+            <label for="categoryFilter">القسم</label>
+            <select id="categoryFilter" onchange="renderProducts()">
+              <option value="ALL">كل الأقسام</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="partFilter">تصفية القطع المتاحة (شاشة / اسكرينة / جراب...)</label>
+            <select id="partFilter" onchange="renderProducts()">
+              <option value="ALL">أي نوع / الكل</option>
+              <option value="شاشة">شاشة</option>
+              <option value="اسكرينة">اسكرينة</option>
+              <option value="جراب">جراب</option>
+              <option value="بطارية">بطارية</option>
+              <option value="فلات">فلات شحن</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="storeFilter">المتجر / الموزع / المصنع</label>
+            <select id="storeFilter" onchange="renderProducts()">
+              <option value="ALL">كل المتاجر</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="chips" id="quickChips">
+        <span class="muted">تصفية سريعة للقطع:</span>
+        <button class="chip active" onclick="selectChip('ALL', this)">الكل</button>
+        <button class="chip" onclick="selectChip('شاشة', this)">شاشة</button>
+        <button class="chip" onclick="selectChip('اسكرينة', this)">اسكرينة</button>
+        <button class="chip" onclick="selectChip('جراب', this)">جراب</button>
+        <button class="chip" onclick="selectChip('بطارية', this)">بطارية</button>
+        <button class="chip" onclick="selectChip('فلات', this)">فلات شحن</button>
+      </div>
+
+      <div class="grid" id="productsGrid">
+        <div class="panel" style="grid-column: 1 / -1; text-align: center;">
+          <p class="muted">سجّل دخولك لعرض المنتجات والأسعار الخاصة بحسابك (قطاعي / جملة) والنقاط.</p>
+          <button class="btn btn-primary" onclick="openDrawer('authDrawer')">تسجيل الدخول / إنشاء حساب</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. الخدمات عن بعد وشحن الرصيد والفواتير -->
+    <section id="section-services" class="hidden">
+      <div class="panel">
+        <h3>طلب خدمة صيانة / برمجة / شحن رصيد / دفع فواتير</h3>
+        <p class="muted">إرسال طلبات الخدمات عن بعد، شحن الرصيد، أو دفع الفواتير (مع إقرار ملكية الجهاز عند طلبات فتح أو استرجاع الحسابات).</p>
+
+        <div class="filters-grid" style="margin-top: 12px;">
+          <div>
+            <label>الاسم</label>
+            <input type="text" id="srvName" placeholder="الاسم الكامل" />
+          </div>
+          <div>
+            <label>رقم الموبايل</label>
+            <input type="tel" id="srvPhone" placeholder="01xxxxxxxxx" />
+          </div>
+          <div>
+            <label>نوع الخدمة</label>
+            <select id="srvType">
+              <option value="فتح رسمي للجهاز (تسجيل وسداد ضريبة الجهاز)">فتح رسمي للجهاز (تسجيل وسداد ضريبة الجهاز)</option>
+              <option value="سوفتوير وفلاش عن بعد">سوفتوير وفلاش عن بعد</option>
+              <option value="إنشاء حساب جوجل">إنشاء حساب جوجل</option>
+              <option value="استرجاع حساب جوجل (للمالك)">استرجاع حساب جوجل (للمالك)</option>
+              <option value="حماية وتأمين الجهاز">حماية وتأمين الجهاز</option>
+              <option value="شحن رصيد ودفع فواتير">شحن رصيد ودفع فواتير</option>
+            </select>
+          </div>
+          <div>
+            <label>موديل الجهاز أو رقم الفاتورة / الرقم</label>
+            <input type="text" id="srvDevice" placeholder="مثال: iPhone 13 أو رقم الفاتورة/الموبايل" />
+          </div>
+          <div>
+            <label>IMEI (اختياري)</label>
+            <input type="text" id="srvImei" placeholder="رقم IMEI إن وجد" />
+          </div>
+        </div>
+
+        <label style="margin-top: 10px;">تفاصيل الطلب</label>
+        <textarea id="srvDetails" rows="2" placeholder="اكتب تفاصيل الخدمة أو قيمة الفاتورة/الرصيد..."></textarea>
+
+        <label style="margin-top: 10px; display: flex; align-items: center; gap: 8px; color: var(--text);">
+          <input type="checkbox" id="srvOwnership" style="width: auto;" />
+          أقر بأنني المالك الشرعي للجهاز أو صاحب الحساب وأن الطلب لا يتضمن تخطي قفل بدون ملكية.
+        </label>
+
+        <button class="btn btn-success" style="margin-top: 12px;" onclick="submitService()">إرسال طلب الخدمة</button>
+        <div class="msg-box hidden" id="serviceStatus"></div>
+      </div>
+    </section>
+
+    <!-- 3. التسويق بالعمولة 10% والهدايا والعربون -->
+    <section id="section-marketers" class="hidden">
+      <div class="panel">
+        <h3>التسويق بالعمولة (10%) ورابط إحالة المنتج</h3>
+        <p class="muted">
+          المسوق يأخذ رابط المنتج، ينشره في المنصات الخارجية، وعند شراء العميل من الموقع وتوصيل شركة الشحن يتم تسجيل العمولة (10%) لصرفها على محفظة الكاش أو InstaPay مع إرفاق صورة التحويل.
+        </p>
+
+        <div class="filters-grid" style="margin-top: 12px;">
+          <div>
+            <label>كود المسوق أو رابط الإحالة</label>
+            <input type="text" id="mktRefCode" placeholder="يظهر تلقائياً بعد تسجيل الدخول أو اكتب الكود" />
+          </div>
+          <div>
+            <label>حساب التحويل (فودافون كاش / InstaPay)</label>
+            <input type="text" id="mktWallet" placeholder="01xxxxxxxxx أو عنوان InstaPay" />
+          </div>
+          <div>
+            <label>رابط / مرجع صورة التحويل (اختياري)</label>
+            <input type="text" id="mktProof" placeholder="رابط صورة الإيصال أو اسم الملف" />
+          </div>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+          <button class="btn btn-primary" onclick="generateProductShareLink()">توليد رابط إحالة للمنتج المحدد</button>
+          <button class="btn btn-outline" onclick="copyCurrentRefLink()">نسخ رابط الدعوة</button>
+        </div>
+        <div class="msg-box hidden" id="marketerStatus"></div>
+      </div>
+
+      <div class="panel">
+        <h3>استبدال النقاط والهدايا</h3>
+        <p class="muted">كل 100 نقطة = 50 جنيه خصم على الطلبات، أو استبدال النقاط بطلب هدية يتم اعتماده من الإدارة (وإذا رُفض تعود النقاط).</p>
+        <div class="filters-grid">
+          <div>
+            <label>رقم / اسم الهدية المطلوبة</label>
+            <input type="text" id="giftIdInput" placeholder="أدخل كود الهدية من الشيت" />
+          </div>
+          <div style="display: flex; align-items: flex-end;">
+            <button class="btn btn-warn" style="width: 100%;" onclick="requestGiftAction()">طلب استبدال الهدية</button>
+          </div>
+        </div>
+        <div class="msg-box hidden" id="giftStatus"></div>
+      </div>
+
+      <div class="panel">
+        <h3>وثّق عربونك (تأمين المعاملات والعربون)</h3>
+        <p class="muted">لتوثيق عربون أو شراء خارج الموقع وتأمين الطرفين: سجّل بيانات العربون وعند ضغط «تأكيد استلام المنتج» يتم توثيق تسليم العربون للتاجر.</p>
+        <div class="filters-grid">
+          <div>
+            <label>اسم التاجر / الطرف الآخر</label>
+            <input type="text" id="escrowMerchant" placeholder="اسم التاجر أو الموزع" />
+          </div>
+          <div>
+            <label>قيمة العربون (جنيه)</label>
+            <input type="number" id="escrowAmount" placeholder="0" />
+          </div>
+          <div>
+            <label>وصف السلعة / الاتفاق</label>
+            <input type="text" id="escrowItem" placeholder="تفاصيل الجهاز أو البضاعة" />
+          </div>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+          <button class="btn btn-primary" onclick="createEscrowRecord()">توثيق العربون</button>
+          <button class="btn btn-success" onclick="releaseEscrowOnReceipt()">استلام المنتج وتسليم العربون للتاجر</button>
+        </div>
+        <div class="msg-box hidden" id="escrowStatus"></div>
+      </div>
+    </section>
+
+    <!-- 4. البائعون الشركاء والمصانع والمزارع والقطاعات الأخرى -->
+    <section id="section-partners" class="hidden">
+      <div class="panel">
+        <h3>اعرض منتجاتك معنا (عمولة المنصة 10% من المبيعات)</h3>
+        <p class="muted">
+          مخصص للبائعين الشركاء، التجار الكبار، المصانع، والموزعين (وقابلة للتوسع لمجالات أخرى مثل المزارع وغيرها) للطلب حسب شروط الكمية مع تحصيل شركة الشحن وتوريد نسبة 10% للمنصة.
+        </p>
+
+        <div class="filters-grid" style="margin-top: 12px;">
+          <div>
+            <label>اسم المنتج / الصنف</label>
+            <input type="text" id="prtName" placeholder="مثال: بطارية أصلية أو توريد جملة" />
+          </div>
+          <div>
+            <label>القسم / المجال</label>
+            <input type="text" id="prtCat" placeholder="مثال: بطاريات / مصانع / مزارع" />
+          </div>
+          <div>
+            <label>السعر القطاعي (جنيه)</label>
+            <input type="number" id="prtPrice" placeholder="0" />
+          </div>
+          <div>
+            <label>سعر الجملة / الكميات (جنيه)</label>
+            <input type="number" id="prtWholesale" placeholder="0" />
+          </div>
+          <div>
+            <label>الكمية المتاحة / الحد الأدنى للكمية</label>
+            <input type="number" id="prtStock" placeholder="10" />
+          </div>
+          <div>
+            <label>الباركود / كود الصنف (SKU)</label>
+            <div style="display: flex; gap: 6px;">
+              <input type="text" id="prtBarcode" placeholder="أدخل الباركود أو امسحه" />
+              <button class="btn btn-outline" type="button" onclick="scanBarcodeCamera()">كاميرا</button>
+            </div>
+          </div>
+          <div>
+            <label>رابط صورة المنتج أو معرّف Google Drive</label>
+            <input type="text" id="prtImage" placeholder="Drive File ID أو رابط صورة" />
+          </div>
+          <div>
+            <label>أيقونة مختصرة</label>
+            <input type="text" id="prtIcon" value="📦" />
+          </div>
+        </div>
+
+        <button class="btn btn-primary" style="margin-top: 12px;" onclick="submitPartnerProduct()">إضافة المنتج للمراجعة والظهور</button>
+        <div class="msg-box hidden" id="partnerStatus"></div>
+      </div>
+    </section>
+
+    <!-- 5. لوحة الإدارة والشحن والنسخ الاحتياطي -->
+    <section id="section-admin" class="hidden">
+      <div class="panel">
+        <h3>إدارة الطلبات والشحن التلقائي (Bosta / Mylerz / Aramex / ShipBlu / مرسال / هاشتاج إكسبريس / أني تايم)</h3>
+        <p class="muted">تحديث حالة الطلب، إدخال شركة الشحن ورقم التتبع، تسجيل التحصيل وتوريد نسبة 10%، وفتح/ربط حسابات شركات الشحن.</p>
+
+        <div class="filters-grid" style="margin-top: 12px;">
+          <div>
+            <label>رقم الطلب</label>
+            <input type="text" id="admOrderId" placeholder="معرّف الطلب" />
+          </div>
+          <div>
+            <label>حالة الطلب</label>
+            <select id="admOrderStatus">
+              <option value="جديد">جديد</option>
+              <option value="تم التأكيد">تم التأكيد</option>
+              <option value="تم الشحن">تم الشحن</option>
+              <option value="تم التسليم">تم التسليم</option>
+              <option value="ملغي">ملغي</option>
+            </select>
+          </div>
+          <div>
+            <label>شركة الشحن</label>
+            <select id="admShipCompany">
+              <option value="Bosta">Bosta (بوسطة)</option>
+              <option value="Mylerz">Mylerz</option>
+              <option value="Aramex">Aramex</option>
+              <option value="ShipBlu">ShipBlu</option>
+              <option value="مرسال">مرسال</option>
+              <option value="هاشتاج إكسبريس">هاشتاج إكسبريس</option>
+              <option value="أني تايم">أني تايم</option>
+              <option value="توصيل خاص">توصيل خاص</option>
+            </select>
+          </div>
+          <div>
+            <label>رقم التتبع</label>
+            <input type="text" id="admTracking" placeholder="رقم بوليصة الشحن" />
+          </div>
+        </div>
+
+        <label style="margin-top: 10px; display: flex; align-items: center; gap: 8px; color: var(--text);">
+          <input type="checkbox" id="admCollected" style="width: auto;" />
+          تم التحصيل (تفعيل مستحقات البائع بعد خصم عمولة 10%)
+        </label>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px;">
+          <button class="btn btn-warn" onclick="adminUpdateOrder()">حفظ تحديث الطلب والشحن</button>
+          <button class="btn btn-outline" onclick="openShippingPortalLink()">فتح بوابة شركة الشحن وربط الحساب</button>
+        </div>
+
+        <div style="margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px;">
+          <h4>اعتماد حسابات المحلات والبائعين وتعديل النقاط / تحويل مستحقات البائع</h4>
+          <div class="filters-grid">
+            <div>
+              <label>رقم موبايل أو معرّف المستخدم</label>
+              <input type="text" id="admUserPhone" placeholder="01xxxxxxxxx" />
+            </div>
+            <div>
+              <label>الدور / الاعتماد</label>
+              <select id="admUserRole">
+                <option value="shop">محل / تاجر (جملة)</option>
+                <option value="seller">بائع شريك</option>
+                <option value="customer">زبون (قطاعي)</option>
+              </select>
+            </div>
+            <div>
+              <label>تعديل النقاط (+/-)</label>
+              <input type="number" id="admPointsDelta" placeholder="مثال: 100 أو -50" />
+            </div>
+            <div>
+              <label>تسجيل تحويل للبائع (مبلغ جنيه)</label>
+              <input type="number" id="admPayoutAmount" placeholder="0" />
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px;">
+            <button class="btn btn-purple" onclick="adminApproveUser()">اعتماد الدور</button>
+            <button class="btn btn-primary" onclick="adminAdjustPoints()">تحديث النقاط</button>
+            <button class="btn btn-success" onclick="adminRecordPayout()">تسجيل تحويل مستحقات البائع</button>
+          </div>
+        </div>
+
+        <div style="margin-top: 18px; border-top: 1px solid var(--border); padding-top: 14px;">
+          <h4>النسخ الاحتياطي والتنبيهات</h4>
+          <p class="muted">
+            النسخ الاحتياطي اليومي التلقائي مُعد في Apps Script لإرسال نسخة CSV إلى <strong>moamenaltwam@gmail.com</strong> وحفظ نسخة في Google Drive داخل مجلد <strong>TwinsBackups</strong>. ويمكن تشغيل نسخة فورية من الإدارة.
+          </p>
+          <button class="btn btn-outline" onclick="adminTriggerBackup()">تشغيل نسخة احتياطية الآن</button>
+        </div>
+
+        <div class="msg-box hidden" id="adminStatus"></div>
+      </div>
+    </section>
+
+    <!-- 6. المدونة والسياسات -->
+    <section id="section-policies" class="hidden">
+      <div class="panel">
+        <h3>المدونة والسياسات — متجر التوأمان</h3>
+        <p><strong>الضمان والاستبدال والاسترجاع:</strong> تُطبّق سياسة الفحص والضمان حسب نوع المنتج أو القطعة أو الصيانة، ويُمنع إلغاء الطلب بعد حالة «تم التسليم».</p>
+        <p><strong>الشحن والدفع:</strong> الدفع عند الاستلام متاح، ويمكن إضافة طرق أخرى مثل فودافون كاش أو InstaPay من لوحة الإدارة مع إرشادات التحويل.</p>
+        <p><strong>النقاط والعمولات:</strong> كل 100 نقطة = 50 جنيه خصم؛ نقطة واحدة عند تسليم طلب للمدعو؛ عمولة المنصة 10% على مبيعات البائعين الشركاء.</p>
+        <p><strong>إثبات الملكية في الصيانة:</strong> خدمات فتح أو استرجاع الحسابات تتطلب إقرار ملكية الجهاز ولا تقدم لتخطي القفل بدون ملكية.</p>
+      </div>
+    </section>
+  </div>
+
+  <!-- سلة المشتريات -->
+  <div class="drawer" id="cartDrawer" onclick="closeBackdrop(event, 'cartDrawer')">
+    <div class="drawer-panel">
+      <h3>سلة المشتريات</h3>
+      <div id="cartItems"></div>
+      <p id="cartSummary" style="font-weight: 700; margin-top: 12px;">المجموع: 0 ج | الخصم: 0 ج | الإجمالي: 0 ج</p>
+
+      <label>استخدام النقاط (مضاعفات 100 نقطة = 50 جنيه)</label>
+      <input type="number" id="redeemPoints" min="0" step="100" value="0" onchange="renderCart()" />
+
+      <label style="margin-top: 10px;">كود المسوق / الإحالة (عمولة 10%)</label>
+      <input type="text" id="orderRefCode" placeholder="اختياري" />
+
+      <label style="margin-top: 10px;">الاسم الكامل</label>
+      <input type="text" id="custName" placeholder="الاسم" />
+
+      <label style="margin-top: 10px;">رقم الموبايل</label>
+      <input type="tel" id="custPhone" placeholder="01xxxxxxxxx" />
+
+      <label style="margin-top: 10px;">المحافظة</label>
+      <input type="text" id="custCity" placeholder="الإسكندرية" />
+
+      <label style="margin-top: 10px;">العنوان بالتفصيل</label>
+      <input type="text" id="custAddress" placeholder="المنطقة - الشارع - رقم المبنى" />
+
+      <label style="margin-top: 10px;">طريقة الدفع</label>
+      <select id="payMethod"></select>
+
+      <label style="margin-top: 10px;">ملاحظات</label>
+      <textarea id="custNotes" rows="2"></textarea>
+
+      <button class="btn btn-success" style="width: 100%; margin-top: 14px;" onclick="submitOrder()">تأكيد الطلب</button>
+      <div class="msg-box hidden" id="orderStatus"></div>
+    </div>
+  </div>
+
+  <!-- طلباتي -->
+  <div class="drawer" id="ordersDrawer" onclick="closeBackdrop(event, 'ordersDrawer')">
+    <div class="drawer-panel">
+      <h3>طلباتي</h3>
+      <div id="myOrdersList"></div>
+    </div>
+  </div>
+
+  <!-- تسجيل الدخول / حساب جديد -->
+  <div class="drawer" id="authDrawer" onclick="closeBackdrop(event, 'authDrawer')">
+    <div class="drawer-panel">
+      <div class="tabs-mini">
+        <button class="tab-mini active" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button class="tab-mini" id="tabReg" onclick="switchAuthTab('register')">حساب جديد</button>
+      </div>
+
+      <div id="loginBox">
+        <label>رقم الموبايل أو اسم المستخدم (مثل moamen) أو البريد</label>
+        <input type="text" id="loginPhone" placeholder="01xxxxxxxxx أو moamen" />
+
+        <label style="margin-top: 10px;">كلمة السر</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+
+        <button class="btn btn-primary" style="width: 100%; margin-top: 12px;" onclick="doLogin()">دخول</button>
+        <button class="btn btn-outline" style="width: 100%; margin-top: 8px;" onclick="showGoogleAuthInfo()">تسجيل الدخول بحساب جوجل</button>
+      </div>
+
+      <div id="registerBox" class="hidden">
+        <label>الاسم الكامل</label>
+        <input type="text" id="regName" placeholder="الاسم" />
+
+        <label style="margin-top: 10px;">رقم الموبايل (11 رقم يبدأ بـ 01)</label>
+        <input type="tel" id="regPhone" placeholder="01xxxxxxxxx" />
+
+        <label style="margin-top: 10px;">كلمة السر (6 أحرف على الأقل)</label>
+        <input type="password" id="regPassword" placeholder="••••••••" />
+
+        <label style="margin-top: 10px;">نوع الحساب</label>
+        <select id="regRole" onchange="toggleSellerInputs()">
+          <option value="customer">زبون (سعر قطاعي)</option>
+          <option value="shop">محل / تاجر (سعر جملة بعد الموافقة)</option>
+          <option value="seller">بائع شريك / مصنع / موزع</option>
+        </select>
+
+        <div id="sellerInputs" class="hidden">
+          <label style="margin-top: 10px;">اسم المتجر / النشاط</label>
+          <input type="text" id="regStoreName" placeholder="اسم المتجر أو المصنع" />
+          <label style="margin-top: 10px;">وصف النشاط</label>
+          <input type="text" id="regStoreDesc" placeholder="وصف مختصر" />
+        </div>
+
+        <label style="margin-top: 10px;">كود الدعوة (اختياري)</label>
+        <input type="text" id="regRef" placeholder="كود الدعوة" />
+
+        <button class="btn btn-success" style="width: 100%; margin-top: 14px;" onclick="doRegister()">إنشاء الحساب</button>
+      </div>
+
+      <div class="msg-box hidden" id="authStatus"></div>
+    </div>
+  </div>
+
+  <!-- أزرار خدمة العملاء والرد السريع والواتساب -->
+  <div class="fab-group">
+    <button class="btn btn-primary" onclick="openAiQuickReply()">رد سريع ذكي</button>
+    <button class="btn btn-success" onclick="openWhatsAppSupport()">واتساب خدمة العملاء</button>
+  </div>
+
+  <script>
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxtU81F3uqgNgpsDS6x_B4kQ6wi2qcHZ2f14ziTAoWHgePRmCnyzj4qY5H_GFYmwPcng/exec";
+    const WHATSAPP_PHONE = "201000000000"; // عدّل رقم الواتساب الرسمي للتوأمان عند الحاجة
+
+    let token = localStorage.getItem("tw_token") || "";
+    let currentUser = null;
+    let products = [];
+    let stores = [];
+    let payments = ["الدفع عند الاستلام"];
+    let rule = { points: 100, egp: 50 };
+    let cart = JSON.parse(localStorage.getItem("tw_cart") || "[]");
+
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("ref")) {
+      const refVal = params.get("ref").trim();
+      document.getElementById("regRef").value = refVal;
+      document.getElementById("orderRefCode").value = refVal;
+    }
+
+    function switchTab(name, btnEl) {
+      ["store", "services", "marketers", "partners", "admin", "policies"].forEach(s => {
+        document.getElementById("section-" + s).classList.toggle("hidden", s !== name);
+      });
+      document.querySelectorAll(".tabs-bar .tab-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    async function api(action, data = {}) {
+      const payload = Object.assign({ action, token }, data);
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) {
+        if (json.auth) {
+          token = "";
+          localStorage.removeItem("tw_token");
+          currentUser = null;
+          updateHeader();
+        }
+        throw new Error(json.error || "حدث خطأ في الاتصال بالخادم");
+      }
+      return json;
+    }
+
+    function showMsg(id, text) {
+      const el = document.getElementById(id);
+      el.textContent = text;
+      el.classList.remove("hidden");
+    }
+
+    function switchAuthTab(mode) {
+      const isLogin = mode === "login";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabReg").classList.toggle("active", !isLogin);
+      document.getElementById("loginBox").classList.toggle("hidden", !isLogin);
+      document.getElementById("registerBox").classList.toggle("hidden", isLogin);
+      document.getElementById("authStatus").classList.add("hidden");
+    }
+
+    function toggleSellerInputs() {
+      const r = document.getElementById("regRole").value;
+      document.getElementById("sellerInputs").classList.toggle("hidden", r !== "seller");
+    }
+
+    function showGoogleAuthInfo() {
+      showMsg("authStatus", "للدخول بحساب جوجل، تأكد من ضبط GOOGLE_CLIENT_ID في Apps Script، أو استخدم رقم الموبايل / اسم المستخدم وكلمة السر مباشرة.");
+    }
+
+    async function doLogin() {
+      try {
+        const phone = document.getElementById("loginPhone").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const data = await api("loginPhone", { phone, password });
+        token = data.token;
+        localStorage.setItem("tw_token", token);
+        currentUser = data.user;
+        closeDrawer("authDrawer");
+        await loadCatalog(true);
+      } catch (e) {
+        showMsg("authStatus", e.message);
+      }
+    }
+
+    async function doRegister() {
+      try {
+        const data = await api("registerPhone", {
+          name: document.getElementById("regName").value.trim(),
+          phone: document.getElementById("regPhone").value.trim(),
+          password: document.getElementById("regPassword").value,
+          role: document.getElementById("regRole").value,
+          storeName: document.getElementById("regStoreName").value.trim(),
+          storeDesc: document.getElementById("regStoreDesc").value.trim(),
+          ref: document.getElementById("regRef").value.trim()
+        });
+        token = data.token;
+        localStorage.setItem("tw_token", token);
+        currentUser = data.user;
+        closeDrawer("authDrawer");
+        await loadCatalog(true);
+      } catch (e) {
+        showMsg("authStatus", e.message);
+      }
+    }
+
+    async function doLogout() {
+      try { if (token) await api("logout"); } catch (e) {}
+      token = "";
+      currentUser = null;
+      products = [];
+      localStorage.removeItem("tw_token");
+      updateHeader();
+      renderProducts();
+    }
+
+    function updateHeader() {
+      const logged = !!currentUser;
+      document.getElementById("authBtn").classList.toggle("hidden", logged);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !logged);
+      document.getElementById("myOrdersBtn").classList.toggle("hidden", !logged);
+      document.getElementById("pointsBadge").classList.toggle("hidden", !logged);
+      document.getElementById("userBadge").classList.toggle("hidden", !logged);
+
+      const pts = logged ? Number(currentUser.points || 0) : 0;
+      document.getElementById("pointsBadge").textContent = "نقاطي: " + pts;
+      document.getElementById("statPoints").textContent = pts;
+      document.getElementById("statRule").textContent = `${rule.points} نقطة = ${rule.egp} ج`;
+
+      if (logged) {
+        document.getElementById("userBadge").textContent = currentUser.name;
+        const roleLabels = {
+          customer: "زبون (قطاعي)",
+          shop: "محل / تاجر (جملة)",
+          seller: "بائع شريك / موزع",
+          owner: "صاحب النظام (المدير)"
+        };
+        document.getElementById("roleBadge").textContent = "الحساب: " + (roleLabels[currentUser.role] || currentUser.role);
+        document.getElementById("custName").value = currentUser.name || "";
+        document.getElementById("custPhone").value = currentUser.phone || "";
+        document.getElementById("srvName").value = currentUser.name || "";
+        document.getElementById("srvPhone").value = currentUser.phone || "";
+        if (currentUser.refCode && !document.getElementById("mktRefCode").value) {
+          document.getElementById("mktRefCode").value = currentUser.refCode;
+        }
+      } else {
+        document.getElementById("roleBadge").textContent = "غير مسجل";
+      }
+      updateCartCount();
+    }
+
+    async function loadCatalog(notify = false) {
+      if (!token) return;
+      try {
+        document.getElementById("syncBadge").textContent = "الربط: جاري التحميل...";
+        const data = await api("catalog");
+        currentUser = data.user;
+        products = data.products || [];
+        stores = data.stores || [];
+        payments = data.payments || ["الدفع عند الاستلام"];
+        if (data.rule) rule = data.rule;
+
+        updateHeader();
+
+        const cats = data.cats || [...new Set(products.map(p => p.category).filter(Boolean))];
+        document.getElementById("categoryFilter").innerHTML =
+          `<option value="ALL">كل الأقسام</option>` +
+          cats.map(c => `<option value="${esc(c)}">${esc(c)}</option>`).join("");
+
+        document.getElementById("storeFilter").innerHTML =
+          `<option value="ALL">كل المتاجر</option>` +
+          stores.map(s => `<option value="${esc(s.id)}">${esc(s.name)}</option>`).join("");
+
+        document.getElementById("payMethod").innerHTML =
+          payments.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
+
+        if (data.offers && data.offers.length) {
+          const o = data.offers[0];
+          document.getElementById("promoText").innerHTML =
+            `<strong>${esc(o.title)}:</strong> ${esc(o.text)}`;
+        }
+
+        document.getElementById("syncBadge").textContent = "الربط: متصل بالشيت";
+        renderProducts();
+        if (notify) console.log("Catalog loaded");
+      } catch (e) {
+        document.getElementById("syncBadge").textContent = "الربط: تنبيه";
+        console.error(e);
+      }
+    }
+
+    function selectChip(part, el) {
+      document.getElementById("partFilter").value = part;
+      document.querySelectorAll("#quickChips .chip").forEach(c => c.classList.remove("active"));
+      if (el) el.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productsGrid");
+      if (!currentUser) {
+        document.getElementById("statProductsCount").textContent = "0";
+        grid.innerHTML = `
+          <div class="panel" style="grid-column: 1 / -1; text-align: center;">
+            <p class="muted">سجّل دخولك لعرض المنتجات والأسعار الخاصة بحسابك.</p>
+            <button class="btn btn-primary" onclick="openDrawer('authDrawer')">تسجيل الدخول / إنشاء حساب</button>
+          </div>`;
+        return;
+      }
+
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const part = document.getElementById("partFilter").value;
+      const storeId = document.getElementById("storeFilter").value;
+
+      const list = products.filter(p => {
+        const hay = `${p.name || ""} ${p.category || ""} ${p.seller || ""}`.toLowerCase();
+        const matchQ = !q || hay.includes(q);
+        const matchC = cat === "ALL" || p.category === cat;
+        const matchS = storeId === "ALL" || p.sellerId === storeId;
+        const matchP = part === "ALL" || hay.includes(part.toLowerCase());
+        return matchQ && matchC && matchS && matchP;
+      });
+
+      document.getElementById("statProductsCount").textContent = list.length;
+
+      if (!list.length) {
+        grid.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align: center;"><span class="muted">لا توجد منتجات أو قطع مطابقة للبحث والتصفية الحالية.</span></div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map(p => {
+        const stock = Number(p.stock || 0);
+        let stockHtml = `<div class="muted">عدد القطع المتبقية: ${stock}</div>`;
+        if (stock <= 0) stockHtml = `<div class="stock-out">نفد</div>`;
+        else if (stock <= 5) stockHtml = `<div class="stock-low">متبقي ${stock} فقط</div>`;
+
+        const thumb = p.image
+          ? `<img class="product-thumb" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(p.image)}&sz=w400" alt="${esc(p.name)}" />`
+          : `<div class="product-thumb">${esc(p.icon || "📱")}</div>`;
+
+        return `
+          <div class="product-card">
+            ${thumb}
+            <div class="product-body">
+              <div class="muted">${esc(p.category || "قسم عام")}${p.seller ? " • " + esc(p.seller) : " • التوأمان"}</div>
+              <h3 class="product-title">${esc(p.name)}</h3>
+              <div>
+                <span class="part-pill">شاشة</span>
+                <span class="part-pill">اسكرينة</span>
+                <span class="part-pill">جراب</span>
+              </div>
+              <div style="margin-top: 8px;">${stockHtml}</div>
+              <div class="price">${p.price} جنيه ${p.isWholesale ? "<small>(جملة)</small>" : ""}</div>
+            </div>
+            <div class="product-foot">
+              <button class="btn btn-primary" style="flex: 1;" ${stock <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}')">أضف للسلة</button>
+              <button class="btn btn-outline" onclick="copyProductShareLink('${p.id}')">رابط 10%</button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function copyProductShareLink(productId) {
+      const ref = (document.getElementById("mktRefCode").value || (currentUser && currentUser.refCode) || "").trim();
+      const base = `${window.location.origin}${window.location.pathname}`;
+      const url = `${base}?product=${encodeURIComponent(productId)}${ref ? "&ref=" + encodeURIComponent(ref) : ""}`;
+      navigator.clipboard?.writeText(url);
+      alert("تم نسخ رابط إحالة المنتج (10% عمولة مسوق عند إتمام الشراء والتوصيل):\n" + url);
+    }
+
+    function generateProductShareLink() {
+      const firstId = products[0] ? products[0].id : "PROD-1";
+      copyProductShareLink(firstId);
+      showMsg("marketerStatus", "تم تجهيز ونسخ رابط الإحالة بنظام عمولة 10% للمسوق عند إتمام الطلب وتوصيله.");
+    }
+
+    function copyCurrentRefLink() {
+      const ref = (document.getElementById("mktRefCode").value || (currentUser && currentUser.refCode) || "").trim();
+      const url = `${window.location.origin}${window.location.pathname}${ref ? "?ref=" + encodeURIComponent(ref) : ""}`;
+      navigator.clipboard?.writeText(url);
+      showMsg("marketerStatus", "تم نسخ رابط الدعوة: " + url);
+    }
+
+    function addToCart(id) {
+      const p = products.find(x => x.id === id);
+      if (!p) return;
+      const ex = cart.find(i => i.id === id);
+      const next = (ex ? ex.qty : 0) + 1;
+      if (next > p.stock) return alert(`الكمية المتاحة من ${p.name} هي ${p.stock} فقط`);
+      if (ex) ex.qty = next;
+      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1, maxStock: p.stock });
+      localStorage.setItem("tw_cart", JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+    }
+
+    function renderCart() {
+      const box = document.getElementById("cartItems");
+      if (!cart.length) {
+        box.innerHTML = `<p class="muted">السلة فارغة.</p>`;
+        document.getElementById("cartSummary").textContent = "المجموع: 0 ج | الخصم: 0 ج | الإجمالي: 0 ج";
+        return;
+      }
+
+      box.innerHTML = cart.map((item, idx) => `
+        <div class="cart-row">
+          <div>
+            <div><strong>${esc(item.name)}</strong></div>
+            <small class="muted">${item.price} ج × ${item.qty}</small>
+          </div>
+          <div>
+            <button class="btn btn-outline" onclick="chgQty(${idx}, -1)">-</button>
+            <button class="btn btn-outline" onclick="chgQty(${idx}, 1)">+</button>
+          </div>
+        </div>`).join("");
+
+      const sub = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const myPts = currentUser ? Number(currentUser.points || 0) : 0;
+      const reqPts = Math.min(Math.max(0, Number(document.getElementById("redeemPoints").value || 0)), myPts);
+      const disc = Math.min(Math.floor(reqPts / rule.points) * rule.egp, sub);
+      const tot = Math.max(0, sub - disc);
+
+      document.getElementById("cartSummary").textContent =
+        `المجموع: ${sub} ج | الخصم: ${disc} ج | الإجمالي: ${tot} ج`;
+    }
+
+    function chgQty(idx, d) {
+      const it = cart[idx];
+      if (!it) return;
+      const next = it.qty + d;
+      if (next <= 0) cart.splice(idx, 1);
+      else if (next > it.maxStock) return alert("الكمية تتجاوز المخزون المتاح.");
+      else it.qty = next;
+      localStorage.setItem("tw_cart", JSON.stringify(cart));
+      updateCartCount();
+      renderCart();
+    }
+
+    function updateCartCount() {
+      const cnt = cart.reduce((s, i) => s + i.qty, 0);
+      document.getElementById("cartCount").textContent = cnt;
+      document.getElementById("statCartCount").textContent = cnt;
+    }
+
+    async function submitOrder() {
+      if (!token) return openDrawer("authDrawer");
+      if (!cart.length) return alert("السلة فارغة.");
+      try {
+        const refCode = document.getElementById("orderRefCode").value.trim();
+        const extraNotes = document.getElementById("custNotes").value.trim();
+        const notes = refCode ? `[كود إحالة/مسوق: ${refCode}] ${extraNotes}` : extraNotes;
+        const data = await api("placeOrder", {
+          name: document.getElementById("custName").value.trim(),
+          phone: document.getElementById("custPhone").value.trim(),
+          city: document.getElementById("custCity").value.trim(),
+          address: document.getElementById("custAddress").value.trim(),
+          payment: document.getElementById("payMethod").value,
+          notes,
+          usePoints: Number(document.getElementById("redeemPoints").value || 0),
+          items: cart.map(i => ({ id: i.id, qty: i.qty }))
+        });
+        showMsg("orderStatus", `تم تأكيد الطلب بنجاح! رقم الطلب: ${data.orderId} | الإجمالي: ${data.total} ج`);
+        cart = [];
+        localStorage.setItem("tw_cart", "[]");
+        updateCartCount();
+        renderCart();
+        await loadCatalog();
+      } catch (e) {
+        showMsg("orderStatus", e.message);
+      }
+    }
+
+    async function openMyOrders() {
+      openDrawer("ordersDrawer");
+      const wrap = document.getElementById("myOrdersList");
+      wrap.innerHTML = `<p class="muted">جاري التحميل...</p>`;
+      try {
+        const data = await api("myOrders");
+        if (!data.orders.length) {
+          wrap.innerHTML = `<p class="muted">لا توجد طلبات حتى الآن.</p>`;
+          return;
+        }
+        wrap.innerHTML = data.orders.map(o => `
+          <div class="msg-box">
+            <div><strong>${esc(o.id)}</strong> — ${esc(o.status)}</div>
+            <div>الإجمالي: ${o.total} ج • ${esc(o.payment)}</div>
+            ${o.tracking ? `<div>التتبع: ${esc(o.shipCompany)} (${esc(o.tracking)})</div>` : ""}
+          </div>`).join("");
+      } catch (e) {
+        wrap.innerHTML = `<div class="msg-box" style="color: var(--danger);">${esc(e.message)}</div>`;
+      }
+    }
+
+    async function submitService() {
+      try {
+        const name = document.getElementById("srvName").value.trim();
+        const phone = document.getElementById("srvPhone").value.trim();
+        const type = document.getElementById("srvType").value;
+        const device = document.getElementById("srvDevice").value.trim();
+        const imei = document.getElementById("srvImei").value.trim();
+        const details = document.getElementById("srvDetails").value.trim();
+        const owned = document.getElementById("srvOwnership").checked;
+
+        if (!name || !phone || !device) return showMsg("serviceStatus", "يرجى إدخال الاسم ورقم الموبايل ونوع الجهاز/الخدمة.");
+        if (!owned) return showMsg("serviceStatus", "يجب الإقرار بملكية الجهاز أو الحساب قبل إرسال الطلب.");
+
+        if (token) {
+          const data = await api("placeOrder", {
+            name, phone, city: "الإسكندرية", address: "خدمة إلكترونية / صيانة التوأمان",
+            payment: "الدفع عند الاستلام",
+            notes: `[خدمة: ${type}] الجهاز/المرجع: ${device} | IMEI: ${imei || "-"} | التفاصيل: ${details}`,
+            usePoints: 0, items: []
+          });
+          showMsg("serviceStatus", `تم إرسال طلب الخدمة بنجاح! رقم الطلب: ${data.orderId}`);
+        } else {
+          showMsg("serviceStatus", `تم تجهيز طلب (${type}) للجهاز (${device}). سجّل دخولك لإرساله وحفظه مباشرة في الشيت.`);
+        }
+      } catch (e) {
+        showMsg("serviceStatus", e.message);
+      }
+    }
+
+    async function requestGiftAction() {
+      if (!token) return openDrawer("authDrawer");
+      const giftId = document.getElementById("giftIdInput").value.trim();
+      if (!giftId) return showMsg("giftStatus", "أدخل كود الهدية أولاً.");
+      try {
+        const data = await api("requestGift", { giftId });
+        showMsg("giftStatus", data.message || "تم إرسال طلب استبدال الهدية للمراجعة.");
+        await loadCatalog();
+      } catch (e) {
+        showMsg("giftStatus", e.message);
+      }
+    }
+
+    function createEscrowRecord() {
+      const merchant = document.getElementById("escrowMerchant").value.trim();
+      const amount = document.getElementById("escrowAmount").value.trim();
+      const item = document.getElementById("escrowItem").value.trim();
+      if (!merchant || !amount) return showMsg("escrowStatus", "أدخل اسم التاجر وقيمة العربون.");
+      localStorage.setItem("tw_escrow", JSON.stringify({ merchant, amount, item, status: "مُوثّق بانتظار الاستلام" }));
+      showMsg("escrowStatus", `تم توثيق العربون (${amount} جنيه) مع التاجر (${merchant}) لحين تأكيد الاستلام.`);
+    }
+
+    function releaseEscrowOnReceipt() {
+      const raw = localStorage.getItem("tw_escrow");
+      const cur = raw ? JSON.parse(raw) : { merchant: "التاجر", amount: 0 };
+      cur.status = "تم استلام المنتج وتسليم العربون للتاجر";
+      localStorage.setItem("tw_escrow", JSON.stringify(cur));
+      showMsg("escrowStatus", `تم تأكيد استلام المنتج وتسليم العربون للتاجر (${cur.merchant}) بمبلغ ${cur.amount} جنيه.`);
+    }
+
+    function scanBarcodeCamera() {
+      const code = prompt("أدخل أو امسح باركود المنتج:");
+      if (code) document.getElementById("prtBarcode").value = code.trim();
+    }
+
+    async function submitPartnerProduct() {
+      if (!token) return openDrawer("authDrawer");
+      try {
+        const barcode = document.getElementById("prtBarcode").value.trim();
+        const baseName = document.getElementById("prtName").value.trim();
+        const fullName = barcode ? `${baseName} [باركود: ${barcode}]` : baseName;
+        const data = await api("addProduct", {
+          name: fullName,
+          category: document.getElementById("prtCat").value.trim(),
+          price: Number(document.getElementById("prtPrice").value || 0),
+          wholesalePrice: Number(document.getElementById("prtWholesale").value || 0),
+          stock: Number(document.getElementById("prtStock").value || 0),
+          image: document.getElementById("prtImage").value.trim(),
+          icon: document.getElementById("prtIcon").value.trim() || "📦"
+        });
+        showMsg("partnerStatus", data.message || "تم إرسال المنتج للمراجعة والظهور بعد موافقة الإدارة.");
+        await loadCatalog();
+      } catch (e) {
+        showMsg("partnerStatus", e.message);
+      }
+    }
+
+    function openShippingPortalLink() {
+      const comp = document.getElementById("admShipCompany").value;
+      const links = {
+        "Bosta": "https://business.bosta.co/",
+        "Mylerz": "https://mylerz.com/",
+        "Aramex": "https://www.aramex.com/",
+        "ShipBlu": "https://shipblu.com/"
+      };
+      const target = links[comp] || "https://dash.cloudflare.com/";
+      window.open(target, "_blank");
+      showMsg("adminStatus", `تم فتح بوابة الشحن (${comp}) لإتمام إنشاء/ربط الحساب وإدخال بيانات الشحنة.`);
+    }
+
+    async function adminUpdateOrder() {
+      if (!token) return openDrawer("authDrawer");
+      try {
+        const data = await api("updateOrder", {
+          orderId: document.getElementById("admOrderId").value.trim(),
+          status: document.getElementById("admOrderStatus").value,
+          shipCompany: document.getElementById("admShipCompany").value,
+          tracking: document.getElementById("admTracking").value.trim(),
+          collected: document.getElementById("admCollected").checked
+        });
+        showMsg("adminStatus", data.message || "تم تحديث بيانات الطلب والشحن.");
+      } catch (e) {
+        showMsg("adminStatus", e.message);
+      }
+    }
+
+    async function adminApproveUser() {
+      if (!token) return openDrawer("authDrawer");
+      try {
+        const data = await api("setUserRole", {
+          phone: document.getElementById("admUserPhone").value.trim(),
+          role: document.getElementById("admUserRole").value
+        });
+        showMsg("adminStatus", data.message || "تم تحديث صلاحية الحساب.");
+      } catch (e) {
+        showMsg("adminStatus", e.message);
+      }
+    }
+
+    async function adminAdjustPoints() {
+      if (!token) return openDrawer("authDrawer");
+      try {
+        const data = await api("adjustPoints", {
+          phone: document.getElementById("admUserPhone").value.trim(),
+          delta: Number(document.getElementById("admPointsDelta").value || 0)
+        });
+        showMsg("adminStatus", data.message || "تم تحديث النقاط.");
+      } catch (e) {
+        showMsg("adminStatus", e.message);
+      }
+    }
+
+    async function adminRecordPayout() {
+      if (!token) return openDrawer("authDrawer");
+      try {
+        const data = await api("recordPayout", {
+          sellerId: document.getElementById("admUserPhone").value.trim(),
+          amount: Number(document.getElementById("admPayoutAmount").value || 0),
+          note: "تحويل مستحقات بعد خصم عمولة 10%"
+        });
+        showMsg("adminStatus", data.message || "تم تسجيل التحويل.");
+      } catch (e) {
+        showMsg("adminStatus", e.message);
+      }
+    }
+
+    async function adminTriggerBackup() {
+      if (!token) return openDrawer("authDrawer");
+      try {
+        const data = await api("runBackup");
+        showMsg("adminStatus", data.message || "تم تشغيل النسخ الاحتياطي إلى البريد وGoogle Drive.");
+      } catch (e) {
+        showMsg("adminStatus", e.message);
+      }
+    }
+
+    function openAiQuickReply() {
+      alert("الرد السريع الذكي لمتجر التوأمان:\n• النقاط: كل 100 نقطة = 50 جنيه خصم، و1 نقطة عند تسليم طلب للمدعو.\n• التسويق بالعمولة: عمولة 10% عبر رابط الإحالة وتُصرف على الكاش/InstaPay.\n• البائعون والشركاء: عمولة المنصة 10% من المبيعات بعد التحصيل.\n• الصيانة والخدمات: تتطلب إثبات/إقرار ملكية الجهاز.");
+    }
+
+    function openWhatsAppSupport() {
+      const msg = encodeURIComponent("مرحباً متجر التوأمان، أحتاج مساعدة بخصوص الطلبات أو الصيانة.");
+      window.open(`https://wa.me/${WHATSAPP_PHONE}?text=${msg}`, "_blank");
+    }
+
+    function openDrawer(id) {
+      if (id === "cartDrawer") renderCart();
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeDrawer(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeBackdrop(e, id) {
+      if (e.target.id === id) closeDrawer(id);
+    }
+
+    function esc(s) {
+      return String(s).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    updateHeader();
+    renderProducts();
+    if (token) loadCatalog();
+  </script>
+</body>
+</html>
