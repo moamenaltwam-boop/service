@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>التوأمان | عالم المحمول والصيانة</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-2: #0b1220;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --border: #334155;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(15, 23, 42, 0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+    }
+
+    .top-bar {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: var(--accent);
+    }
+
+    .brand small {
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    .user-box {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .badge {
+      background: var(--card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: 0.15s ease;
+    }
+
+    .btn-primary { background: var(--accent); color: #082f49; }
+    .btn-success { background: var(--accent-2); color: #052e16; }
+    .btn-warn { background: var(--warn); color: #1c1917; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .container {
+      max-width: 1200px;
+      margin: 18px auto;
+      padding: 0 16px 80px;
+    }
+
+    .promo-banner {
+      background: linear-gradient(135deg, #0284c7, #0f766e);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .search-filter-panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .quick-parts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 18px;
+      align-items: center;
+    }
+
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      color: #082f49;
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .product-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 170px;
+      object-fit: cover;
+      background: var(--card-2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+
+    .product-body {
+      padding: 14px;
+      flex: 1;
+    }
+
+    .product-title {
+      margin: 4px 0 8px;
+      font-size: 1.05rem;
+    }
+
+    .meta {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .price {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--accent-2);
+    }
+
+    .stock-low { color: var(--warn); font-weight: 600; font-size: 0.85rem; }
+    .stock-out { color: var(--danger); font-weight: 700; font-size: 0.85rem; }
+
+    .product-footer {
+      padding: 0 14px 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .drawer {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.75);
+      display: none;
+      justify-content: flex-end;
+      z-index: 40;
+    }
+
+    .drawer.open { display: flex; }
+
+    .drawer-panel {
+      width: min(460px, 100%);
+      background: var(--card);
+      height: 100%;
+      padding: 18px;
+      overflow-y: auto;
+      border-right: 1px solid var(--border);
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px solid var(--border);
+      gap: 8px;
+    }
+
+    .status-msg {
+      margin-top: 10px;
+      padding: 10px;
+      border-radius: 8px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--accent);
+      word-break: break-word;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #082f49;
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    .chat-fab {
+      position: fixed;
+      bottom: 18px;
+      left: 18px;
+      z-index: 30;
+      display: flex;
+      gap: 8px;
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="top-bar">
+      <div class="brand">
+        <h1>التوأمان | عالم المحمول والصيانة</h1>
+        <small>قطاعي • جملة • شركاء • خدمات وصيانة</small>
+      </div>
+      <div class="user-box" id="userBox">
+        <span class="badge hidden" id="pointsBadge">نقاطي: 0</span>
+        <span class="badge hidden" id="userNameBadge"></span>
+        <button class="btn btn-outline" id="authBtn" onclick="openDrawer('authDrawer')">دخول / حساب جديد</button>
+        <button class="btn btn-warn hidden" id="ordersBtn" onclick="openMyOrders()">طلباتي</button>
+        <button class="btn btn-danger hidden" id="logoutBtn" onclick="doLogout()">خروج</button>
+        <button class="btn btn-primary" onclick="openDrawer('cartDrawer')">
+          السلة (<span id="cartCount">0</span>)
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="promo-banner" id="promoBanner">
+      <div id="promoText">
+        <strong>عروض التوأمان:</strong> كل 100 نقطة = 50 جنيه خصم • سجّل دخولك لعرض المنتجات والأسعار الخاصة بحسابك.
+      </div>
+      <span class="badge" id="roleBadge">غير مسجل</span>
+    </div>
+
+    <!-- خانة البحث وتصفية المنتجات والقطع المرتبطة (شاشة، اسكرينة، جراب...) -->
+    <section class="search-filter-panel" aria-label="البحث والتصفية">
+      <div>
+        <label for="searchInput">بحث باسم المنتج أو الموديل</label>
+        <input type="search" id="searchInput" placeholder="مثال: iPhone 13، A54، شاشة، اسكرينة، جراب..." oninput="renderProducts()" />
+      </div>
+
+      <div>
+        <label for="categoryFilter">القسم</label>
+        <select id="categoryFilter" onchange="renderProducts()">
+          <option value="ALL">كل الأقسام</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="partTypeFilter">تصفية القطع المتاحة للمنتج / الموديل</label>
+        <select id="partTypeFilter" onchange="renderProducts()">
+          <option value="ALL">أي نوع / الكل</option>
+          <option value="شاشة">شاشة (LCD / AMOLED)</option>
+          <option value="اسكرينة">اسكرينة حماية</option>
+          <option value="جراب">جراب</option>
+          <option value="بطارية">بطارية</option>
+          <option value="فلات">فلات شحن</option>
+          <option value="كاميرا">كاميرا / عدسة</option>
+        </select>
+      </div>
+
+      <div>
+        <label for="storeFilter">المتجر / الموزع</label>
+        <select id="storeFilter" onchange="renderProducts()">
+          <option value="ALL">كل المتاجر</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- أزرار سريعة لتصفية القطع المرتبطة بالمنتج المطلوب -->
+    <div class="quick-parts" id="quickPartChips">
+      <span style="color: var(--muted); font-size: 0.9rem;">تصفية سريعة للقطع:</span>
+      <button class="chip active" data-part="ALL" onclick="selectPartChip('ALL', this)">الكل</button>
+      <button class="chip" data-part="شاشة" onclick="selectPartChip('شاشة', this)">شاشة</button>
+      <button class="chip" data-part="اسكرينة" onclick="selectPartChip('اسكرينة', this)">اسكرينة</button>
+      <button class="chip" data-part="جراب" onclick="selectPartChip('جراب', this)">جراب</button>
+      <button class="chip" data-part="بطارية" onclick="selectPartChip('بطارية', this)">بطارية</button>
+      <button class="chip" data-part="فلات" onclick="selectPartChip('فلات', this)">فلات شحن</button>
+    </div>
+
+    <div class="grid" id="productsGrid">
+      <div class="empty-state">
+        <p>قم بتسجيل الدخول لعرض منتجات متجر التوأمان وأسعار الجملة والقطاعي والنقاط.</p>
+        <button class="btn btn-primary" onclick="openDrawer('authDrawer')">تسجيل الدخول / إنشاء حساب</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- درج السلة وإتمام الطلب -->
+  <div class="drawer" id="cartDrawer" onclick="closeOnBackdrop(event, 'cartDrawer')">
+    <div class="drawer-panel">
+      <h3>سلة المشتريات</h3>
+      <div id="cartItems"></div>
+      <p id="cartTotalText" style="font-weight: 700; margin-top: 12px;">الإجمالي: 0 جنيه</p>
+
+      <label>استخدام النقاط (كل 100 نقطة = 50 جنيه)</label>
+      <input type="number" id="redeemPoints" min="0" step="100" value="0" onchange="renderCart()" />
+
+      <label style="margin-top: 10px; display: block;">الاسم الكامل</label>
+      <input type="text" id="custName" placeholder="الاسم" />
+
+      <label style="margin-top: 10px; display: block;">رقم الموبايل</label>
+      <input type="tel" id="custPhone" placeholder="01xxxxxxxxx" />
+
+      <label style="margin-top: 10px; display: block;">المحافظة</label>
+      <input type="text" id="custCity" placeholder="مثال: الإسكندرية" />
+
+      <label style="margin-top: 10px; display: block;">العنوان بالتفصيل</label>
+      <input type="text" id="custAddress" placeholder="المنطقة - الشارع - رقم المبنى" />
+
+      <label style="margin-top: 10px; display: block;">طريقة الدفع</label>
+      <select id="payMethod"></select>
+
+      <label style="margin-top: 10px; display: block;">ملاحظات</label>
+      <textarea id="custNotes" rows="2" placeholder="أي ملاحظات إضافية"></textarea>
+
+      <button class="btn btn-success" style="width: 100%; margin-top: 14px;" onclick="submitOrder()">
+        تأكيد الطلب
+      </button>
+      <div class="status-msg hidden" id="orderStatus"></div>
+    </div>
+  </div>
+
+  <!-- درج طلباتي -->
+  <div class="drawer" id="ordersDrawer" onclick="closeOnBackdrop(event, 'ordersDrawer')">
+    <div class="drawer-panel">
+      <h3>طلباتي</h3>
+      <div id="myOrdersList"></div>
+    </div>
+  </div>
+
+  <!-- درج الدخول والتسجيل -->
+  <div class="drawer" id="authDrawer" onclick="closeOnBackdrop(event, 'authDrawer')">
+    <div class="drawer-panel">
+      <div class="tabs">
+        <button class="tab-btn active" id="tabLogin" onclick="switchAuthTab('login')">تسجيل الدخول</button>
+        <button class="tab-btn" id="tabReg" onclick="switchAuthTab('register')">حساب جديد</button>
+      </div>
+
+      <div id="loginForm">
+        <label>رقم الموبايل أو اسم المستخدم (مثل moamen)</label>
+        <input type="text" id="loginPhone" placeholder="01xxxxxxxxx أو moamen" />
+
+        <label style="margin-top: 10px; display: block;">كلمة السر</label>
+        <input type="password" id="loginPassword" placeholder="••••••••" />
+
+        <button class="btn btn-primary" style="width: 100%; margin-top: 14px;" onclick="doLogin()">
+          دخول
+        </button>
+      </div>
+
+      <div id="registerForm" class="hidden">
+        <label>الاسم</label>
+        <input type="text" id="regName" placeholder="الاسم الكامل" />
+
+        <label style="margin-top: 10px; display: block;">رقم الموبايل (11 رقم يبدأ بـ 01)</label>
+        <input type="tel" id="regPhone" placeholder="01xxxxxxxxx" />
+
+        <label style="margin-top: 10px; display: block;">كلمة السر (6 أحرف على الأقل)</label>
+        <input type="password" id="regPassword" placeholder="••••••••" />
+
+        <label style="margin-top: 10px; display: block;">نوع الحساب</label>
+        <select id="regRole" onchange="toggleSellerFields()">
+          <option value="customer">زبون (سعر قطاعي)</option>
+          <option value="shop">محل / تاجر (سعر جملة بعد الموافقة)</option>
+          <option value="seller">بائع شريك (متجر ولوحة تحكم)</option>
+        </select>
+
+        <div id="sellerFields" class="hidden">
+          <label style="margin-top: 10px; display: block;">اسم المتجر</label>
+          <input type="text" id="regStoreName" placeholder="اسم متجرك" />
+          <label style="margin-top: 10px; display: block;">وصف المتجر</label>
+          <input type="text" id="regStoreDesc" placeholder="وصف مختصر" />
+        </div>
+
+        <label style="margin-top: 10px; display: block;">كود الدعوة (اختياري)</label>
+        <input type="text" id="regRef" placeholder="مثال: ABC123" />
+
+        <button class="btn btn-success" style="width: 100%; margin-top: 14px;" onclick="doRegister()">
+          إنشاء الحساب
+        </button>
+      </div>
+
+      <div class="status-msg hidden" id="authStatus"></div>
+    </div>
+  </div>
+
+  <!-- خدمة العملاء السريعة -->
+  <div class="chat-fab">
+    <button class="btn btn-success" onclick="openSupportHelp()">خدمة العملاء / رد سريع</button>
+  </div>
+
+  <script>
+    // رابط سكريبت جوجل الخاص بك (مربوط مباشرة)
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzxtU81F3uqgNgpsDS6x_B4kQ6wi2qcHZ2f14ziTAoWHgePRmCnyzj4qY5H_GFYmwPcng/exec";
+
+    let token = localStorage.getItem("tw_token") || "";
+    let currentUser = null;
+    let products = [];
+    let stores = [];
+    let payments = ["الدفع عند الاستلام"];
+    let rule = { points: 100, egp: 50 };
+    let cart = JSON.parse(localStorage.getItem("tw_cart") || "[]");
+
+    const urlParams = new URLSearchParams(window.location.search);
+    if (urlParams.get("ref")) {
+      document.getElementById("regRef").value = urlParams.get("ref").trim();
+    }
+
+    async function api(action, data = {}) {
+      const payload = Object.assign({ action, token }, data);
+      const res = await fetch(SCRIPT_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const json = await res.json();
+      if (!json.ok) {
+        if (json.auth) {
+          token = "";
+          localStorage.removeItem("tw_token");
+          updateUserUI();
+        }
+        throw new Error(json.error || "حدث خطأ غير متوقع");
+      }
+      return json;
+    }
+
+    function showMsg(id, msg) {
+      const el = document.getElementById(id);
+      el.textContent = msg;
+      el.classList.remove("hidden");
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === "login";
+      document.getElementById("tabLogin").classList.toggle("active", isLogin);
+      document.getElementById("tabReg").classList.toggle("active", !isLogin);
+      document.getElementById("loginForm").classList.toggle("hidden", !isLogin);
+      document.getElementById("registerForm").classList.toggle("hidden", isLogin);
+      document.getElementById("authStatus").classList.add("hidden");
+    }
+
+    function toggleSellerFields() {
+      const r = document.getElementById("regRole").value;
+      document.getElementById("sellerFields").classList.toggle("hidden", r !== "seller");
+    }
+
+    async function doLogin() {
+      try {
+        const phone = document.getElementById("loginPhone").value.trim();
+        const password = document.getElementById("loginPassword").value;
+        const data = await api("loginPhone", { phone, password });
+        token = data.token;
+        localStorage.setItem("tw_token", token);
+        currentUser = data.user;
+        closeDrawer("authDrawer");
+        await loadCatalog();
+      } catch (e) {
+        showMsg("authStatus", e.message);
+      }
+    }
+
+    async function doRegister() {
+      try {
+        const payload = {
+          name: document.getElementById("regName").value.trim(),
+          phone: document.getElementById("regPhone").value.trim(),
+          password: document.getElementById("regPassword").value,
+          role: document.getElementById("regRole").value,
+          storeName: document.getElementById("regStoreName").value.trim(),
+          storeDesc: document.getElementById("regStoreDesc").value.trim(),
+          ref: document.getElementById("regRef").value.trim()
+        };
+        const data = await api("registerPhone", payload);
+        token = data.token;
+        localStorage.setItem("tw_token", token);
+        currentUser = data.user;
+        closeDrawer("authDrawer");
+        await loadCatalog();
+      } catch (e) {
+        showMsg("authStatus", e.message);
+      }
+    }
+
+    async function doLogout() {
+      try { if (token) await api("logout"); } catch (e) {}
+      token = "";
+      currentUser = null;
+      products = [];
+      localStorage.removeItem("tw_token");
+      updateUserUI();
+      document.getElementById("productsGrid").innerHTML = `
+        <div class="empty-state">
+          <p>تم تسجيل الخروج. سجّل الدخول مرة أخرى لعرض المنتجات.</p>
+          <button class="btn btn-primary" onclick="openDrawer('authDrawer')">تسجيل الدخول</button>
+        </div>`;
+    }
+
+    function updateUserUI() {
+      const logged = !!currentUser;
+      document.getElementById("authBtn").classList.toggle("hidden", logged);
+      document.getElementById("logoutBtn").classList.toggle("hidden", !logged);
+      document.getElementById("ordersBtn").classList.toggle("hidden", !logged);
+      document.getElementById("pointsBadge").classList.toggle("hidden", !logged);
+      document.getElementById("userNameBadge").classList.toggle("hidden", !logged);
+
+      if (logged) {
+        document.getElementById("pointsBadge").textContent = `نقاطي: ${currentUser.points || 0}`;
+        document.getElementById("userNameBadge").textContent = currentUser.name;
+        const roleMap = { customer: "زبون", shop: "محل / تاجر", seller: "بائع شريك", owner: "صاحب النظام" };
+        document.getElementById("roleBadge").textContent = `الحساب: ${roleMap[currentUser.role] || currentUser.role}`;
+        document.getElementById("custName").value = currentUser.name || "";
+        document.getElementById("custPhone").value = currentUser.phone || "";
+      } else {
+        document.getElementById("roleBadge").textContent = "غير مسجل";
+      }
+      updateCartBadge();
+    }
+
+    async function loadCatalog() {
+      if (!token) return;
+      try {
+        const data = await api("catalog");
+        currentUser = data.user;
+        products = data.products || [];
+        stores = data.stores || [];
+        payments = data.payments || ["الدفع عند الاستلام"];
+        if (data.rule) rule = data.rule;
+
+        updateUserUI();
+
+        // تعبئة الأقسام
+        const catSel = document.getElementById("categoryFilter");
+        const cats = data.cats || [...new Set(products.map(p => p.category).filter(Boolean))];
+        catSel.innerHTML = `<option value="ALL">كل الأقسام</option>` +
+          cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+
+        // تعبئة المتاجر
+        const storeSel = document.getElementById("storeFilter");
+        storeSel.innerHTML = `<option value="ALL">كل المتاجر</option>` +
+          stores.map(s => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.name)}</option>`).join("");
+
+        // تعبئة طرق الدفع
+        const paySel = document.getElementById("payMethod");
+        paySel.innerHTML = payments.map(p => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`).join("");
+
+        // عرض أول إعلان / عرض
+        if (data.offers && data.offers.length) {
+          const o = data.offers[0];
+          document.getElementById("promoText").innerHTML =
+            `<strong>${escapeHtml(o.title)}:</strong> ${escapeHtml(o.text)}`;
+        }
+
+        renderProducts();
+      } catch (e) {
+        console.error(e);
+      }
+    }
+
+    function selectPartChip(part, btnEl) {
+      document.getElementById("partTypeFilter").value = part;
+      document.querySelectorAll("#quickPartChips .chip").forEach(c => c.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+      renderProducts();
+    }
+
+    function renderProducts() {
+      if (!currentUser) return;
+      const q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const cat = document.getElementById("categoryFilter").value;
+      const partType = document.getElementById("partTypeFilter").value;
+      const storeId = document.getElementById("storeFilter").value;
+
+      const filtered = products.filter(p => {
+        const hay = `${p.name || ""} ${p.category || ""} ${p.seller || ""}`.toLowerCase();
+        const matchQuery = !q || hay.includes(q);
+        const matchCat = cat === "ALL" || p.category === cat;
+        const matchStore = storeId === "ALL" || p.sellerId === storeId;
+        const matchPart = partType === "ALL" || hay.includes(partType.toLowerCase());
+        return matchQuery && matchCat && matchStore && matchPart;
+      });
+
+      const grid = document.getElementById("productsGrid");
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty-state">لا توجد منتجات أو قطع مطابقة لبحثك وتصفيتك الحالية.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(p => {
+        const stock = Number(p.stock || 0);
+        let stockLabel = `متاح (${stock} قطعة)`;
+        let stockClass = "meta";
+        if (stock <= 0) { stockLabel = "نفد"; stockClass = "stock-out"; }
+        else if (stock <= 5) { stockLabel = `متبقي ${stock} فقط`; stockClass = "stock-low"; }
+
+        const imgHtml = p.image
+          ? `<img class="product-img" src="https://drive.google.com/thumbnail?id=${encodeURIComponent(p.image)}&sz=w400" alt="${escapeHtml(p.name)}" />`
+          : `<div class="product-img">${escapeHtml(p.icon || "📦")}</div>`;
+
+        const refLink = `${window.location.origin}${window.location.pathname}?ref=${encodeURIComponent(currentUser.refCode || "")}`;
+
+        return `
+          <div class="product-card">
+            ${imgHtml}
+            <div class="product-body">
+              <div class="meta">${escapeHtml(p.category || "")}${p.seller ? " • " + escapeHtml(p.seller) : " • التوأمان"}</div>
+              <h3 class="product-title">${escapeHtml(p.name)}</h3>
+              <div class="${stockClass}">${stockLabel}</div>
+              <div class="price" style="margin-top: 8px;">${p.price} جنيه ${p.isWholesale ? "<small>(جملة)</small>" : ""}</div>
+            </div>
+            <div class="product-footer">
+              <button class="btn btn-primary" style="flex: 1;" ${stock <= 0 ? "disabled" : ""} onclick="addToCart('${p.id}')">
+                أضف للسلة
+              </button>
+              <button class="btn btn-outline" title="نسخ رابط الدعوة" onclick="copyText('${refLink}')">
+                دعوة
+              </button>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function addToCart(productId) {
+      const p = products.find(x => x.id === productId);
+      if (!p) return;
+      const ex = cart.find(i => i.id === productId);
+      const next = (ex ? ex.qty : 0) + 1;
+      if (next > p.stock) return alert(`المتاح من ${p.name} هو ${p.stock} فقط`);
+      if (ex) ex.qty = next;
+      else cart.push({ id: p.id, name: p.name, price: p.price, qty: 1, maxStock: p.stock });
+      localStorage.setItem("tw_cart", JSON.stringify(cart));
+      updateCartBadge();
+      renderCart();
+    }
+
+    function renderCart() {
+      const wrap = document.getElementById("cartItems");
+      if (!cart.length) {
+        wrap.innerHTML = `<p style="color: var(--muted);">السلة فارغة.</p>`;
+        document.getElementById("cartTotalText").textContent = "الإجمالي: 0 جنيه";
+        return;
+      }
+
+      wrap.innerHTML = cart.map((item, idx) => `
+        <div class="cart-item">
+          <div>
+            <div><strong>${escapeHtml(item.name)}</strong></div>
+            <small>${item.price} جنيه × ${item.qty}</small>
+          </div>
+          <div>
+            <button class="btn btn-outline" onclick="changeQty(${idx}, -1)">-</button>
+            <button class="btn btn-outline" onclick="changeQty(${idx}, 1)">+</button>
+          </div>
+        </div>`).join("");
+
+      const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+      const myPts = currentUser ? Number(currentUser.points || 0) : 0;
+      const reqPts = Math.min(Math.max(0, Number(document.getElementById("redeemPoints").value || 0)), myPts);
+      const discount = Math.min(Math.floor(reqPts / rule.points) * rule.egp, subtotal);
+      const total = Math.max(0, subtotal - discount);
+
+      document.getElementById("cartTotalText").textContent =
+        `المجموع: ${subtotal} ج | خصم النقاط: ${discount} ج | الإجمالي: ${total} ج`;
+    }
+
+    function changeQty(idx, delta) {
+      const item = cart[idx];
+      if (!item) return;
+      const next = item.qty + delta;
+      if (next <= 0) cart.splice(idx, 1);
+      else if (next > item.maxStock) return alert("الكمية تتجاوز المخزون المتاح.");
+      else item.qty = next;
+      localStorage.setItem("tw_cart", JSON.stringify(cart));
+      updateCartBadge();
+      renderCart();
+    }
+
+    function updateCartBadge() {
+      document.getElementById("cartCount").textContent = cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    async function submitOrder() {
+      if (!token) return openDrawer("authDrawer");
+      if (!cart.length) return alert("السلة فارغة.");
+      try {
+        const data = await api("placeOrder", {
+          name: document.getElementById("custName").value.trim(),
+          phone: document.getElementById("custPhone").value.trim(),
+          city: document.getElementById("custCity").value.trim(),
+          address: document.getElementById("custAddress").value.trim(),
+          payment: document.getElementById("payMethod").value,
+          notes: document.getElementById("custNotes").value.trim(),
+          usePoints: Number(document.getElementById("redeemPoints").value || 0),
+          items: cart.map(i => ({ id: i.id, qty: i.qty }))
+        });
+        showMsg("orderStatus", `تم تأكيد طلبك بنجاح! رقم الطلب: ${data.orderId} | الإجمالي: ${data.total} ج`);
+        cart = [];
+        localStorage.setItem("tw_cart", "[]");
+        updateCartBadge();
+        renderCart();
+        await loadCatalog();
+      } catch (e) {
+        showMsg("orderStatus", e.message);
+      }
+    }
+
+    async function openMyOrders() {
+      openDrawer("ordersDrawer");
+      const wrap = document.getElementById("myOrdersList");
+      wrap.innerHTML = `<p style="color: var(--muted);">جاري التحميل...</p>`;
+      try {
+        const data = await api("myOrders");
+        if (!data.orders.length) {
+          wrap.innerHTML = `<p style="color: var(--muted);">لا توجد طلبات حتى الآن.</p>`;
+          return;
+        }
+        wrap.innerHTML = data.orders.map(o => `
+          <div class="status-msg">
+            <div><strong>${escapeHtml(o.id)}</strong> — ${escapeHtml(o.status)}</div>
+            <div>الإجمالي: ${o.total} ج • ${escapeHtml(o.payment)}</div>
+            ${o.tracking ? `<div>التتبع: ${escapeHtml(o.shipCompany)} (${escapeHtml(o.tracking)})</div>` : ""}
+          </div>`).join("");
+      } catch (e) {
+        wrap.innerHTML = `<p style="color: var(--danger);">${escapeHtml(e.message)}</p>`;
+      }
+    }
+
+    function openSupportHelp() {
+      alert("الرد السريع للتوأمان:\n• النقاط: كل 100 نقطة = 50 جنيه خصم.\n• الشحن والتتبع: يظهر داخل زر (طلباتي) بمجرد الشحن.\n• حسابات المحلات والبائعين: تُعتمد من صاحب النظام.");
+    }
+
+    function copyText(text) {
+      navigator.clipboard?.writeText(text);
+      alert("تم نسخ رابط الدعوة.");
+    }
+
+    function openDrawer(id) {
+      if (id === "cartDrawer") renderCart();
+      document.getElementById(id).classList.add("open");
+    }
+
+    function closeDrawer(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function closeOnBackdrop(e, id) {
+      if (e.target.id === id) closeDrawer(id);
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[m]));
+    }
+
+    updateUserUI();
+    if (token) loadCatalog();
+  </script>
+</body>
+</html>
